@@ -274,3 +274,53 @@ X_review = vect.transform(tweets.text)
 # Create the data frame
 X_df = pd.DataFrame(X_review.toarray(), columns=vect.get_feature_names())
 print(X_df.head())
+#####################################################
+# Import the vectorizer and default English stop words list
+from sklearn.feature_extraction.text import CountVectorizer , ENGLISH_STOP_WORDS
+
+# Define the stop words
+my_stop_words = ENGLISH_STOP_WORDS.union(['airline', 'airlines', '@', 'am', 'pm'])
+ 
+# Build and fit the vectorizers
+vect1 = CountVectorizer(stop_words=my_stop_words)
+vect2 = CountVectorizer(stop_words=ENGLISH_STOP_WORDS) 
+vect1.fit(tweets.text)
+vect2.fit(tweets.negative_reason)
+
+# Print the last 15 features from the first, and all from second vectorizer
+print(vect1.get_feature_names()[-15:])
+print(vect2.get_feature_names())
+
+####################################
+
+# Build and fit the vectorizer
+vect = CountVectorizer(token_pattern=r'\b[^\d\W][^\d\W]+\b').fit(tweets.text)
+vect.transform(tweets.text)
+print('Length of vectorizer: ', len(vect.get_feature_names()))
+
+#########################
+
+# Build the first vectorizer
+vect1 = CountVectorizer().fit(tweets.text)
+vect1.transform(tweets.text)
+
+# Build the second vectorizer
+vect2 = CountVectorizer(token_pattern=r'\b[^\d\W][^\d\W]').fit(tweets.text)
+vect2.transform(tweets.text)
+
+# Print out the length of each vectorizer
+print('Length of vectorizer 1: ', len(vect1.get_feature_names()))
+print('Length of vectorizer 2: ', len(vect2.get_feature_names()))
+
+#####################################
+
+# Import the word tokenizing package
+from nltk import word_tokenize
+
+# Tokenize the text column
+word_tokens = [word_tokenize(review) for review in tweets.text]
+print('Original tokens: ', word_tokens[0])
+
+# Filter out non-letter characters
+cleaned_tokens = [[word for word in item if word.isalpha()] for item in word_tokens]
+print('Cleaned tokens: ', cleaned_tokens[0])

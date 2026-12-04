@@ -369,3 +369,19 @@ end_time = time.time()
 
 print('Time taken for stemming in seconds: ', end_time - start_time)
 print('Stemmed tokens: ', stemmed_tokens) 
+
+######################################
+
+import time
+
+# Log the start time
+start_time = time.time()
+
+# Build a lemmatized list
+lem_tokens = [WNlemmatizer.lemmatize(token) for token in tokens]
+
+# Log the end time
+end_time = time.time()
+
+print('Time taken for lemmatizing in seconds: ', end_time - start_time)
+print('Lemmatized tokens: ', lem_tokens) 

@@ -353,3 +353,19 @@ WNlemmatizer = WordNetLemmatizer()
 
 # Tokenize the GoT string
 tokens = word_tokenize(GoT) 
+
+##############################
+
+import time
+
+# Log the start time
+start_time = time.time()
+
+# Build a stemmed list
+stemmed_tokens = [porter.stem(token) for token in tokens] 
+
+# Log the end time
+end_time = time.time()
+
+print('Time taken for stemming in seconds: ', end_time - start_time)
+print('Stemmed tokens: ', stemmed_tokens) 

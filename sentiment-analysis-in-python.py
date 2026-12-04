@@ -341,3 +341,15 @@ digits = [[word for word in item if word.isdigit()] for item in tokens]
 print('Last item in alphabetic list: ', letters[2])
 print('Last item in list of alphanumerics: ', let_digits[2])
 print('Last item in the list of digits: ', digits[2])
+
+#############################
+
+# Import the required packages from nltk
+from nltk.stem import PorterStemmer , WordNetLemmatizer 
+from nltk import word_tokenize
+
+porter = PorterStemmer()
+WNlemmatizer = WordNetLemmatizer()
+
+# Tokenize the GoT string
+tokens = word_tokenize(GoT) 

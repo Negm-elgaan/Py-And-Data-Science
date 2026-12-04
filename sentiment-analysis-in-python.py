@@ -324,3 +324,20 @@ print('Original tokens: ', word_tokens[0])
 # Filter out non-letter characters
 cleaned_tokens = [[word for word in item if word.isalpha()] for item in word_tokens]
 print('Cleaned tokens: ', cleaned_tokens[0])
+
+#############################################
+
+# Create a list of lists, containing the tokens from list_tweets
+tokens = [word_tokenize(item) for item in tweets_list]
+
+# Remove characters and digits , i.e. retain only letters
+letters = [[word for word in item if word.isalpha()] for item in tokens]
+# Remove characters, i.e. retain only letters and digits
+let_digits = [[word for word in item if word.isalnum()] for item in tokens]
+# Remove letters and characters, retain only digits
+digits = [[word for word in item if word.isdigit()] for item in tokens]
+
+# Print the last item in each list
+print('Last item in alphabetic list: ', letters[2])
+print('Last item in list of alphanumerics: ', let_digits[2])
+print('Last item in the list of digits: ', digits[2])

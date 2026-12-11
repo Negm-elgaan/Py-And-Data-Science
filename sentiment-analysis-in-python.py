@@ -385,3 +385,70 @@ end_time = time.time()
 
 print('Time taken for lemmatizing in seconds: ', end_time - start_time)
 print('Lemmatized tokens: ', lem_tokens) 
+
+####################################################
+
+# Import the language detection package
+import langdetect
+
+# Loop over the rows of the dataset and append  
+languages = [] 
+for i in range(len(non_english_reviews)):
+    languages.append(langdetect.detect_langs(non_english_reviews.iloc[i, 1]))
+
+# Clean the list by splitting     
+languages = [str(lang).split(':')[0][1:] for lang in languages]
+# Assign the list to a new feature 
+non_english_reviews['language'] = languages
+
+# Select the Spanish ones
+filtered_reviews = non_english_reviews[non_english_reviews.language == 'es']
+
+##########################################################
+
+# Import the required packages
+from nltk.stem.snowball import SnowballStemmer as SBS
+from nltk import word_tokenize
+
+# Import the Spanish SnowballStemmer
+SpanishStemmer = SBS("spanish")
+
+# Create a list of tokens
+tokens = [word_tokenize(review) for review in filtered_reviews.review] 
+# Stem the list of tokens
+stemmed_tokens = [[SpanishStemmer.stem(word) for word in token] for token in tokens]
+
+# Print the first item of the stemmed tokenss
+print(stemmed_tokens[0])
+
+################################################
+
+# Import the function to perform stemming
+from nltk.stem import PorterStemmer as PS
+from nltk import word_tokenize
+
+# Call the stemmer
+porter = PS()
+
+# Transform the array of tweets to tokens
+tokens = [word_tokenize(word) for word in tweets]
+# Stem the list of tokens
+stemmed_tokens = [[porter.stem(word) for word in tweet] for tweet in tokens] 
+# Print the first element of the list
+print(stemmed_tokens[0])
+
+#########################################################################
+
+# Import the required function
+from sklearn.feature_extraction.text import TfidfVectorizer as TFIDFV
+
+annak = ['Happy families are all alike;', 'every unhappy family is unhappy in its own way']
+
+# Call the vectorizer and fit it
+anna_vect = TFIDFV()
+
+# Create the tfidf representation
+anna_tfidf = anna_vect.fit_transform(annak)
+
+# Print the result 
+print(anna_tfidf.toarray())
